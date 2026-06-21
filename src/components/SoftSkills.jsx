@@ -1,7 +1,10 @@
 import React from 'react';
-import { softSkills } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export default function SoftSkills() {
+  const { portfolioContent } = usePortfolio();
+  const { softSkills } = portfolioContent;
+
   return (
     <section id="soft-skills" className="py-24 bg-[#0A0A0A] relative border-b border-separator">
       <div className="max-w-[1200px] mx-auto px-4 md:px-8">

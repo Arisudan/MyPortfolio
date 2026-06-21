@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { personalInfo } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export default function Contact() {
+  const { portfolioContent } = usePortfolio();
+  const { personalInfo } = portfolioContent;
   const [formData, setFormData] = useState({
     name: '',
     email: '',

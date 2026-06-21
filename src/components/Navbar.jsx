@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 const navLinks = [
   { label: 'About', href: '#about' },
@@ -13,6 +13,8 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const { portfolioContent } = usePortfolio();
+  const { personalInfo } = portfolioContent;
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');

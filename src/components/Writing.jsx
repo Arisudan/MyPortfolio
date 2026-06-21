@@ -1,30 +1,10 @@
 import React from 'react';
-
-const articles = [
-  {
-    tag: 'Embedded Systems',
-    title: 'Getting Started with FreeRTOS on STM32 — A Practical Guide',
-    excerpt: 'RTOS fundamentals, task scheduling, and your first real-time project on STM32 without the usual toolchain pain.',
-    date: 'Medium — 2025',
-    link: 'https://medium.com/@Arisudan'
-  },
-  {
-    tag: 'AI & Automation',
-    title: 'How I Built an AI Resume Analyzer with ATS Scoring',
-    excerpt: 'The architecture behind ResumeIQ — from prompt engineering to DOCX export, and what I learned about ATS systems along the way.',
-    date: 'Medium — 2025',
-    link: 'https://medium.com/@Arisudan'
-  },
-  {
-    tag: 'Prompt Engineering',
-    title: 'Designing Multi-Step Prompt Flows with Flowise',
-    excerpt: 'Moving beyond single-prompt ChatGPT use to building structured, auditable automation workflows with Flowise and AgentFlows.',
-    date: 'Medium — 2025',
-    link: 'https://medium.com/@Arisudan'
-  }
-];
+import { usePortfolio } from '../context/PortfolioContext';
 
 export default function Writing() {
+  const { portfolioContent } = usePortfolio();
+  const { writing: articles = [] } = portfolioContent;
+
   return (
     <section id="writing" className="py-20 bg-[#0A0A0A] relative border-b border-separator">
       <div className="max-w-[1200px] mx-auto px-4 md:px-8">

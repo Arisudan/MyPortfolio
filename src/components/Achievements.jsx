@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { achievements } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export default function Achievements() {
+  const { portfolioContent } = usePortfolio();
+  const { achievements } = portfolioContent;
   const [openIndex, setOpenIndex] = useState(0); // Open the first item by default
 
   const toggleAccordion = (idx) => {
@@ -21,7 +23,9 @@ export default function Achievements() {
 
         {/* Accordion Wrapper */}
         <div className="flex flex-col divide-y divide-[#1F1F1F] border-t border-b border-[#1F1F1F]">
-          {achievements.map((item, idx) => {
+          {[...achievements]
+            .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+            .map((item, idx) => {
             const isOpen = openIndex === idx;
 
             return (
@@ -77,7 +81,10 @@ export default function Achievements() {
                     </div>
 
                     <ul className="space-y-3 font-body text-[#94A3B8] text-[0.9rem]">
-                      {item.details.map((detail, dIdx) => (
+                      {(Array.isArray(item.details)
+                        ? item.details
+                        : (item.details ? item.details.split('\n').map(line => line.replace(/^—\s*/, '').trim()).filter(Boolean) : [])
+                      ).map((detail, dIdx) => (
                         <li key={dIdx} className="leading-relaxed flex items-start gap-2.5">
                           <span className="text-[#6B7280] select-none">—</span>
                           <span>{detail}</span>

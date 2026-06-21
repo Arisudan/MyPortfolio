@@ -1,6 +1,6 @@
 import React from 'react';
 import { MapPin, GraduationCap, Briefcase, Mail } from 'lucide-react';
-import { personalInfo } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 // Custom resolver to match icons with info list items
 const InfoIcon = ({ iconName, className = "" }) => {
@@ -11,6 +11,8 @@ const InfoIcon = ({ iconName, className = "" }) => {
 };
 
 export default function About() {
+  const { portfolioContent } = usePortfolio();
+  const { personalInfo } = portfolioContent;
   const text = personalInfo.aboutText;
   const firstPeriod = text.indexOf('.');
   const firstSentence = text.substring(0, firstPeriod + 1);

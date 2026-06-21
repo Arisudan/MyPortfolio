@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { personalInfo } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 // Custom Typewriter component with specific definitive intervals
 function Typewriter({ words }) {
@@ -55,6 +55,8 @@ function Typewriter({ words }) {
 }
 
 export default function Hero() {
+  const { portfolioContent } = usePortfolio();
+  const { personalInfo } = portfolioContent;
   const [animate, setAnimate] = useState(false);
 
   useEffect(() => {

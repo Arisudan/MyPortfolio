@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Calendar, Briefcase } from 'lucide-react';
-import { experience } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export default function WorkExperience() {
+  const { portfolioContent } = usePortfolio();
+  const { experience } = portfolioContent;
   const [lineDrawn, setLineDrawn] = useState(false);
   const sectionRef = useRef(null);
 

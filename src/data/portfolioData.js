@@ -256,3 +256,63 @@ export const projects = [
     liveSite: "none"
   }
 ];
+
+export const skills = {
+  software: [
+    { category: "FIRMWARE", title: "Firmware Development", body: "I work primarily with STM32Cube IDE and FreeRTOS for building deterministic firmware. Most of my builds have gone through Arduino IDE as well, and Tera Term for serial validation during development." },
+    { category: "PROTOCOLS", title: "Communication Protocols", body: "I've integrated CAN and LIN protocols into embedded builds for automotive and industrial use — handling arbitration logic, frame filtering, and bus debugging with hardware analyzers." },
+    { category: "LINUX", title: "Embedded Linux", body: "Kernel configuration, driver integration, and system tuning for embedded Linux targets. I've worked on customizing distributions for resource-constrained platforms and SBCs." }
+  ],
+  hardware: [
+    { category: "PROTOTYPING", title: "Board-Level Development", body: "I've prototyped systems with Arduino Mega, STM32 dev boards, BeagleBone AI, and Raspberry Pi — covering sensor integration, I/O expansion, and real-time data acquisition pipelines." },
+    { category: "MCUs", title: "Microcontroller Platforms", body: "Worked extensively with MSP430FR6989 and Tiva C Series — ADC/DAC interfacing, peripheral bus configuration, and low-power operating mode tuning." },
+    { category: "DEBUGGING", title: "Hardware Validation", body: "Oscilloscopes, logic analyzers, and simulation tools are part of my regular debugging workflow. I validate signal integrity and timing constraints before final hardware sign-off." }
+  ],
+  design: [
+    { category: "VISUAL", title: "Canva & Photoshop", body: "Quick turnaround design for presentations, social media assets, and organizational branding. Photoshop for compositing, retouching, and print-grade output." },
+    { category: "UX", title: "Figma", body: "Wireframes and interactive prototypes for UI/UX flows. I use Figma for both low-fidelity sketching and component-based design handoffs." },
+    { category: "VIDEO", title: "Filmora", body: "Video editing for professional project presentations and event documentation — cutting, pacing, voiceover integration, and export for multiple delivery formats." },
+    { category: "WEB", title: "WordPress", body: "Custom theme development and plugin configuration for responsive sites — used for organizational pages and personal web presence builds." }
+  ],
+  prompt: [
+    { category: "WORKFLOW", title: "Prompt Workflow Design", body: "I build structured prompt chains using Flowise and AgentFlows for multi-step automation — email drafting, HR communication workflows, and context-aware manager-level responses. The goal is always predictable, auditable output, not open-ended generation." },
+    { category: "AUTOMATION", title: "LLM Task Automation", body: "Task-specific prompt engineering for resume analysis (ResumeIQ), security checks (SecureCheck Pro), and job application tracking (JobVault). I've pushed each of these into production deployments accessible publicly." },
+    { category: "AGENTIC FLOWS", title: "Conversational Agents", body: "Designed multi-turn LinkedIn messaging flows for professional networking and outreach, built with context persistence and tone calibration for different seniority levels and domains." }
+  ]
+};
+
+export const writing = [
+  {
+    tag: 'Embedded Systems',
+    title: 'Getting Started with FreeRTOS on STM32 — A Practical Guide',
+    excerpt: 'RTOS fundamentals, task scheduling, and your first real-time project on STM32 without the usual toolchain pain.',
+    date: 'Medium — 2025',
+    link: 'https://medium.com/@Arisudan'
+  },
+  {
+    tag: 'AI & Automation',
+    title: 'How I Built an AI Resume Analyzer with ATS Scoring',
+    excerpt: 'The architecture behind ResumeIQ — from prompt engineering to DOCX export, and what I learned about ATS systems along the way.',
+    date: 'Medium — 2025',
+    link: 'https://medium.com/@Arisudan'
+  },
+  {
+    tag: 'Prompt Engineering',
+    title: 'Designing Multi-Step Prompt Flows with Flowise',
+    excerpt: 'Moving beyond single-prompt ChatGPT use to building structured, auditable automation workflows with Flowise and AgentFlows.',
+    date: 'Medium — 2025',
+    link: 'https://medium.com/@Arisudan'
+  }
+];
+
+export const defaultPortfolioData = {
+  personalInfo,
+  education,
+  experience,
+  softSkills,
+  achievements,
+  projects,
+  skills,
+  writing
+};
+

@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { education } from '../data/portfolioData';
+import { usePortfolio } from '../context/PortfolioContext';
 
 export default function Education() {
+  const { portfolioContent } = usePortfolio();
+  const { education } = portfolioContent;
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
 
@@ -19,8 +21,6 @@ export default function Education() {
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
-
-  const years = ['2024 – 2026', '2020 – 2024'];
 
   return (
     <section 
@@ -41,7 +41,6 @@ export default function Education() {
         <div className="border-t border-[#1F1F1F] flex flex-col w-full">
           {education.map((edu, idx) => {
             const isME = idx === 0;
-            const yearStr = years[idx];
             const dotColor = isME ? 'bg-[#7C3AED]' : 'bg-[#06B6D4]';
 
             return (
@@ -60,7 +59,7 @@ export default function Education() {
               >
                 {/* COL 1 (15%): Duration in JetBrains Mono */}
                 <div className="hidden md:block md:w-[15%] font-mono text-sm text-[#6B7280] mt-1 select-none">
-                  {yearStr}
+                  {edu.duration}
                 </div>
 
                 {/* COL 2 (5%): Small colored dot */}
@@ -71,7 +70,7 @@ export default function Education() {
                 {/* COL 3 (45%): Degree & School details */}
                 <div className="w-full md:w-[45%] flex flex-col items-start">
                   <span className="md:hidden font-mono text-xs text-[#6B7280] mb-1 select-none">
-                    {yearStr}
+                    {edu.duration}
                   </span>
                   <h3 className="font-display font-medium text-text text-base md:text-lg leading-snug">
                     {edu.degree}
